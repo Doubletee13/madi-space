@@ -4,7 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>madi | Digital Showcase</title>
+    
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔮</text></svg>">
+
     <style>
+        /* CSS Theme Variable Definitions */
         :root {
             --bg-color: #0f0f12;
             --card-bg: rgba(255, 255, 255, 0.03);
@@ -14,6 +18,21 @@
             --accent: #8b5cf6;
             --accent-hover: #a78bfa;
             --success: #10b981;
+            --input-bg: rgba(0, 0, 0, 0.2);
+            --shadow-color: rgba(0, 0, 0, 0.5);
+        }
+
+        body.light-theme {
+            --bg-color: #f4f4f7;
+            --card-bg: #ffffff;
+            --card-border: rgba(0, 0, 0, 0.08);
+            --text-main: #1f2937;
+            --text-muted: #6b7280;
+            --accent: #7c3aed;
+            --accent-hover: #6d28d9;
+            --success: #059669;
+            --input-bg: #f9fafb;
+            --shadow-color: rgba(0, 0, 0, 0.06);
         }
 
         * {
@@ -31,6 +50,7 @@
             align-items: flex-start;
             min-height: 100vh;
             padding: 2rem 1rem;
+            transition: background-color 0.3s ease, color 0.3s ease;
         }
 
         .container {
@@ -41,26 +61,51 @@
             gap: 1.5rem;
         }
 
-        /* Profile Header */
+        /* Profile Header Card */
         .profile-card {
+            position: relative;
             background: var(--card-bg);
             border: 1px solid var(--card-border);
             backdrop-filter: blur(12px);
             border-radius: 24px;
             padding: 2rem;
             text-align: center;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
+            box-shadow: 0 4px 30px var(--shadow-color);
+            transition: background 0.3s ease, border 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Theme Toggle Button Layout */
+        .theme-toggle-btn {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            background: var(--card-border);
+            border: 1px solid var(--card-border);
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            transition: transform 0.2s ease, background-color 0.3s ease;
+        }
+
+        .theme-toggle-btn:hover {
+            transform: scale(1.05);
         }
 
         .profile-avatar {
             width: 96px;
             height: 96px;
-            border-radius: 50%; /* Makes the square image a perfect circle */
-            object-fit: cover; /* Prevents the image from squishing or stretching */
-            border: 2px solid var(--accent); /* Adds a subtle purple ring around your photo */
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
             margin-bottom: 1rem;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-}
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            transition: border 0.3s ease;
+        }
 
         .profile-name {
             font-size: 1.5rem;
@@ -74,19 +119,21 @@
             font-size: 0.95rem;
             line-height: 1.5;
             margin-bottom: 1rem;
+            transition: color 0.3s ease;
         }
 
         .chess-callout {
             font-size: 0.85rem;
             background: rgba(139, 92, 246, 0.1);
             border: 1px solid rgba(139, 92, 246, 0.2);
-            color: var(--accent-hover);
+            color: var(--accent);
             padding: 0.5rem 1rem;
             border-radius: 999px;
             display: inline-block;
+            transition: color 0.3s ease, background 0.3s ease;
         }
 
-        /* Section Titles */
+        /* Layout Section Headings */
         .section-title {
             font-size: 0.85rem;
             font-weight: 600;
@@ -95,9 +142,10 @@
             color: var(--text-muted);
             margin-left: 0.5rem;
             margin-bottom: -0.5rem;
+            transition: color 0.3s ease;
         }
 
-        /* Service Cards & Links */
+        /* Rate Link Components */
         .grid-stack {
             display: flex;
             flex-direction: column;
@@ -114,6 +162,7 @@
             align-items: center;
             text-decoration: none;
             color: var(--text-main);
+            box-shadow: 0 2px 8px var(--shadow-color);
             transition: all 0.2s ease;
         }
 
@@ -121,6 +170,10 @@
             background: rgba(255, 255, 255, 0.06);
             border-color: var(--accent);
             transform: translateY(-2px);
+        }
+
+        body.light-theme .service-link:hover {
+            background: rgba(0, 0, 0, 0.02);
         }
 
         .service-info {
@@ -135,9 +188,10 @@
         }
 
         .service-price {
-            color: var(--accent-hover);
+            color: var(--accent);
             font-size: 0.9rem;
             font-weight: 500;
+            transition: color 0.3s ease;
         }
 
         .arrow-icon {
@@ -147,10 +201,10 @@
         }
 
         .service-link:hover .arrow-icon {
-            color: var(--accent-hover);
+            color: var(--accent);
         }
 
-        /* Crypto Payment Section */
+        /* Cryptographic Settlement Component */
         .crypto-card {
             background: var(--card-bg);
             border: 1px solid var(--card-border);
@@ -159,6 +213,8 @@
             display: flex;
             flex-direction: column;
             gap: 1.2rem;
+            box-shadow: 0 4px 20px var(--shadow-color);
+            transition: background 0.3s ease, border 0.3s ease;
         }
 
         .crypto-row {
@@ -172,16 +228,18 @@
             font-weight: 600;
             color: var(--text-muted);
             text-transform: uppercase;
+            transition: color 0.3s ease;
         }
 
         .address-container {
             display: flex;
-            background: rgba(0, 0, 0, 0.2);
+            background: var(--input-bg);
             border: 1px solid var(--card-border);
             border-radius: 10px;
             padding: 0.75rem;
             align-items: center;
             justify-content: space-between;
+            transition: background 0.3s ease, border 0.3s ease;
         }
 
         .crypto-address {
@@ -191,7 +249,8 @@
             white-space: nowrap;
             padding-right: 0.5rem;
             color: var(--text-main);
-            width: 80%;
+            width: 78%;
+            transition: color 0.3s ease;
         }
 
         .crypto-address::-webkit-scrollbar {
@@ -207,29 +266,38 @@
             font-size: 0.75rem;
             font-weight: 600;
             cursor: pointer;
-            transition: background 0.2s ease;
+            transition: background 0.2s ease, transform 0.1s ease;
         }
 
         .copy-btn:hover {
             background: var(--accent-hover);
         }
 
+        .copy-btn:active {
+            transform: scale(0.95);
+        }
+
         .instruction-note {
             font-size: 0.8rem;
-            color: rgba(245, 158, 11, 0.9);
+            color: rgba(245, 158, 11, 0.95);
             line-height: 1.4;
             border-top: 1px solid var(--card-border);
             padding-top: 1rem;
             text-align: center;
+            transition: border 0.3s ease;
+        }
+        
+        body.light-theme .instruction-note {
+            color: #b45309;
         }
     </style>
 </head>
 <body>
 
     <div class="container">
-        <!-- Profile Block -->
-        <!-- Profile Block -->
         <header class="profile-card">
+            <button class="theme-toggle-btn" id="theme-toggle" aria-label="Toggle display theme">🌙</button>
+            
             <img src="profile.jpeg" alt="madi" class="profile-avatar">
             <h1 class="profile-name">madi</h1>
             <p class="profile-bio">Premium digital content & private virtual sessions. Crypto-only. Serious inquiries via Discord DM.</p>
@@ -238,7 +306,6 @@
 
         <span class="section-title">Available Sessions</span>
 
-        <!-- Rates List -->
         <main class="grid-stack">
             <a href="https://discord.com" class="service-link" target="_blank">
                 <div class="service-info">
@@ -267,12 +334,10 @@
 
         <span class="section-title">Payment Details</span>
 
-        <!-- Crypto Component -->
         <section class="crypto-card">
             <div class="crypto-row">
                 <span class="crypto-label">Bitcoin (BTC) Address</span>
                 <div class="address-container">
-                    <!-- REPLACE MOCKUP ADDRESS BELOW -->
                     <div class="crypto-address" id="btc-addr">bc1qj23mnq8daha37g46a53ta0v9xyyvvz3h6u6ksq</div>
                     <button class="copy-btn" onclick="copyToClipboard('btc-addr', this)">Copy</button>
                 </div>
@@ -281,7 +346,6 @@
             <div class="crypto-row">
                 <span class="crypto-label">Litecoin (LTC) Address</span>
                 <div class="address-container">
-                    <!-- REPLACE MOCKUP ADDRESS BELOW -->
                     <div class="crypto-address" id="ltc-addr">LWi5MhFiDaGDzNmdM3ppJkP12L7wgrkVE5</div>
                     <button class="copy-btn" onclick="copyToClipboard('ltc-addr', this)">Copy</button>
                 </div>
@@ -294,6 +358,21 @@
     </div>
 
     <script>
+        // Theme Toggle Functionality
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        
+        themeToggleBtn.addEventListener('click', () => {
+            document.body.classList.toggle('light-theme');
+            
+            // Swap interface tracking icon based on active template states
+            if (document.body.classList.contains('light-theme')) {
+                themeToggleBtn.innerText = '☀️';
+            } else {
+                themeToggleBtn.innerText = '🌙';
+            }
+        });
+
+        // Clipboard Core Clipboard Integration
         function copyToClipboard(elementId, btn) {
             const text = document.getElementById(elementId).innerText;
             navigator.clipboard.writeText(text).then(() => {
@@ -302,7 +381,7 @@
                 btn.style.background = "#10b981";
                 setTimeout(() => {
                     btn.innerText = originalText;
-                    btn.style.background = "#8b5cf6";
+                    btn.style.background = "var(--accent)";
                 }, 2000);
             }).catch(err => {
                 console.error('Failed to copy text: ', err);
